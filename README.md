@@ -1,5 +1,7 @@
 # Macaroon Bible Evidence
 
+[![kevmoz/macaroon-bible-evidence-mcp MCP server](https://glama.ai/mcp/servers/kevmoz/macaroon-bible-evidence-mcp/badges/score.svg)](https://glama.ai/mcp/servers/kevmoz/macaroon-bible-evidence-mcp)
+
 Free, read-only MCP server for source-labelled Christian Scripture evidence — exact
 Berean Standard Bible (BSB) / World English Bible (WEB) verse lookup, passage context,
 translation comparison, cross-references, keyword search, and topic guides.
