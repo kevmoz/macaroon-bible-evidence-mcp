@@ -41,6 +41,34 @@ Serverdex link on its own service page or repository, or a Serverdex account
 claim flow should confirm that the same owned parent homepage is acceptable.
 No duplicate registration is needed for any of the five.
 
+## Existing listing claim entry points
+
+These are the existing canonical Serverdex pages. Open each page and use its
+claim flow to take over the existing entry; do not use the submit form or make
+a replacement record.
+
+| Listing | Existing Serverdex claim entry | Owned site page with the intended followed backlink | Public backlink state |
+|---|---|---|---|
+| Macaroon Network | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-mcp-server) | [Homepage](https://macaroonnetwork.com/) | Candidate link is merged, but not live because the production build is blocked. |
+| Bible Evidence | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-bible-evidence) | [Bible API page](https://macaroonnetwork.com/bible-api) | Live and followed; page returns HTTP 200. |
+| UK Logistics Operator Risk Check | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-uk-logistics-operator-risk-check-v1) | [Product page](https://macaroonnetwork.com/listings/uk-logistics-operator-risk-check-v1) | Candidate link is merged, but not live because the production build is blocked. |
+| Sanctions & PEP Screening | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-sanctions-pep-screening-v1) | [Product page](https://macaroonnetwork.com/listings/sanctions-pep-screening-v1) | Candidate link is merged, but not live because the production build is blocked. |
+| Live UK Company Search | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-companies-house-live-search-v1) | [Product page](https://macaroonnetwork.com/listings/companies-house-live-search-v1) | Candidate link is merged, but not live because the production build is blocked. |
+
+The detail page itself is the claim entry URL; a separate public claim URL is
+not exposed before signing in. A founder must sign into the existing Serverdex
+account, open each canonical page, and choose the free claim flow. The
+Serverdex guide allows one of: GitHub ownership, a homepage meta token, or a
+DNS TXT token. Tokens are generated inside the authenticated claim flow and
+must not be guessed. If choosing the homepage method, the verification page is
+`https://macaroonnetwork.com/`; the tag name is
+`serverdex-site-verification`. If choosing DNS, publish the token as a TXT
+value on `macaroonnetwork.com`. The GitHub path needs the account that owns
+`kevmoz` and its repositories. The free-link requirement and supported proof
+methods are documented in the [Serverdex ownership guide](https://serverdex.io/verified-mcp-servers)
+and [terms](https://serverdex.io/terms). No owner account was accessed during
+this pass, so no claim token or pending-claim state is known.
+
 ## Free distribution surfaces investigated
 
 | Surface | Current evidence | Next action |
@@ -67,6 +95,28 @@ or conversion counts were exposed in public evidence.
 An isolated website candidate adds followed Serverdex links to the homepage,
 Bible Evidence page, and each of the three product pages. It also permanently
 redirects `/shopify` to the source-established canonical `/agent-readiness`
-route. The candidate built successfully and its local runtime returned 308 for
-`/shopify`, 200 for `/agent-readiness`, and 200 for `/bible-api`. It has not
-been deployed. Production changes remain coordinated with Window 3.
+route. Candidate CI passed and the PR merged to `main` as
+`ecb5cf241fb9c917709527e44af3120543c2787a`. A production-base review worktree
+confirmed the patch applies only to the four accepted paths. A foreground
+production build was attempted on the existing production branch
+`crypto-marketplace-landing-page-2026-12-20` at `0981c3a4c07c2c029b95c11ab239868ad948237a`,
+but TypeScript failed in unrelated existing `app/crypto` files: missing
+`approval_status`/`payment` type properties, a missing React import, and an
+implicit-any error. Those files were not changed. No service restart occurred.
+
+The exact pre-release `.next` tree (build ID `IudlVr9iNdmu74Ntj6T9h`) and source
+files are backed up at
+`/opt/macaroonnetwork/.deployment-backups/serverdex-production-20261225T134848Z`.
+The failed build tree was also retained there, the accepted patch was reversed,
+and the original build was restored. The website service stayed active with
+PID `1983713`. Post-rollback public checks returned 200 for `/`, `/services`,
+`/developers`, `/bible-api`, `/agent-readiness`, `/agent-readiness/methodology`,
+all three product pages, `robots.txt`, `sitemap.xml`, and the Shopify scanner
+health endpoint. `/shopify` remains 404. The existing Bible Evidence Serverdex
+link remains present in public HTML. No successful production deployment has
+occurred; the four new backlinks and `/shopify` redirect remain pending until
+the unrelated production-branch type errors are resolved and accepted.
+
+No real referral, install or conversion count was exposed in public evidence.
+The Bible service-catalogue CTA remains in the merged candidate but is not live
+or separately attributed. Production changes remain coordinated with Window 3.
