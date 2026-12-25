@@ -162,3 +162,13 @@ pages, `robots.txt`, `sitemap.xml`, `shopify.macaroonnetwork.com/healthz`, and
 `/shopify` returns 404. Exact HTML anchor checks found the Bible Evidence link
 present and all four additional candidate backlinks absent. This is the
 current pre-deployment baseline, not release verification.
+
+### Runtime verification follow-up — 2026-12-25 14:30 UTC
+
+The Live UK Company Search local HTML request was rerun against the exact
+built candidate with `REGISTRY_FETCH_TIMEOUT_MS=6000`; it returned HTTP 200,
+the expected page title, and the exact Serverdex href
+`https://serverdex.io/server/com-macaroonnetwork-companies-house-live-search-v1`.
+All five candidate backlinks are now verified in local runtime HTML. The live
+production pre-deployment baseline remains unchanged: only the Bible Evidence
+backlink is present there until deployment.
