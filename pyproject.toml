@@ -27,6 +27,10 @@ http = [
     "starlette>=0.40.0",
     "uvicorn>=0.30.0",
 ]
+test = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
 
 [project.urls]
 Homepage = "https://macaroonnetwork.com/bible-api"
@@ -37,3 +41,9 @@ macaroon-bible-evidence-mcp = "macaroon_bible_evidence_mcp.server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["macaroon_bible_evidence_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "function"
