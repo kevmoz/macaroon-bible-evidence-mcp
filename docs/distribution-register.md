@@ -120,3 +120,34 @@ the unrelated production-branch type errors are resolved and accepted.
 No real referral, install or conversion count was exposed in public evidence.
 The Bible service-catalogue CTA remains in the merged candidate but is not live
 or separately attributed. Production changes remain coordinated with Window 3.
+
+### Build recovery candidate — 2026-12-25
+
+The existing TypeScript blocker is now repaired in isolated commit
+`e6d4bb4aab736ec2e29f5fb9c11d1d9453588db3` on branch
+`codex/serverdex-build-recovery-0981-20261225`, based on the exact production
+HEAD `0981c3a4c07c2c029b95c11ab239868ad948237a`. The commit contains the four
+merged PR #171 website files and four narrowly scoped production build fixes:
+the directory's public payment type now declares the API's `amount_atomic`
+and optional L402 facts; crypto cards and detail pages use the existing
+`Available`/`Approved`/`Pending` status badge contract; `useEffect` is imported;
+and the status color lookup is fully typed.
+
+An independent reviewer passed with no blockers. Reviewer checked 139 live
+public service records and confirmed the `payment` object and integer
+`amount_atomic` fields. Local gates passed: `npm run build` (including
+TypeScript), scoped ESLint, and `npm run test:unit` (89/89). Local runtime
+verified `/shopify` 308 to `/agent-readiness` (200), plus the exact Serverdex
+links on the homepage, Bible page, UK Logistics, and Sanctions pages. The
+Live UK Company Search route timed out during one local HTML request and is
+not counted as runtime-verified here.
+
+Production remains unchanged. A read-only recheck still found production at
+`crypto-marketplace-landing-page-2026-12-20` / `0981c3a4`, active service PID
+`1983713`, and fallback build ID `IudlVr9iNdmu74Ntj6T9h`; existing dirty
+registry files remain untouched. The candidate has not been deployed. Window 3
+coordination confirmation is pending, including its accepted P7 hash and
+production rollout sequence. Preserve the existing fallback and freshen the
+backup immediately before deployment. Required release verification remains
+five exact public HTML backlinks, `/shopify`, commercial route, existing site
+pages, Shopify scanner health, and accepted v455/Caddy/SealKeeper behavior.
