@@ -151,3 +151,14 @@ production rollout sequence. Preserve the existing fallback and freshen the
 backup immediately before deployment. Required release verification remains
 five exact public HTML backlinks, `/shopify`, commercial route, existing site
 pages, Shopify scanner health, and accepted v455/Caddy/SealKeeper behavior.
+
+### Public pre-deployment regression snapshot — 2026-12-25 14:28 UTC
+
+A read-only external check after the build-recovery candidate passed found HTTP
+200 for the homepage, `/services`, `/developers`, `/bible-api`,
+`/agent-readiness`, `/agent-readiness/methodology`, all three relevant product
+pages, `robots.txt`, `sitemap.xml`, `shopify.macaroonnetwork.com/healthz`, and
+`api.macaroonnetwork.com/api/public/services`. The fallback remains live:
+`/shopify` returns 404. Exact HTML anchor checks found the Bible Evidence link
+present and all four additional candidate backlinks absent. This is the
+current pre-deployment baseline, not release verification.
