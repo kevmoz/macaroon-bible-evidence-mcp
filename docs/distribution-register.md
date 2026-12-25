@@ -49,11 +49,11 @@ a replacement record.
 
 | Listing | Existing Serverdex claim entry | Owned site page with the intended followed backlink | Public backlink state |
 |---|---|---|---|
-| Macaroon Network | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-mcp-server) | [Homepage](https://macaroonnetwork.com/) | Candidate link is merged, but not live because the production build is blocked. |
+| Macaroon Network | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-mcp-server) | [Homepage](https://macaroonnetwork.com/) | Live in public HTML as one followed anchor; page returns HTTP 200. |
 | Bible Evidence | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-bible-evidence) | [Bible API page](https://macaroonnetwork.com/bible-api) | Live and followed; page returns HTTP 200. |
-| UK Logistics Operator Risk Check | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-uk-logistics-operator-risk-check-v1) | [Product page](https://macaroonnetwork.com/listings/uk-logistics-operator-risk-check-v1) | Candidate link is merged, but not live because the production build is blocked. |
-| Sanctions & PEP Screening | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-sanctions-pep-screening-v1) | [Product page](https://macaroonnetwork.com/listings/sanctions-pep-screening-v1) | Candidate link is merged, but not live because the production build is blocked. |
-| Live UK Company Search | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-companies-house-live-search-v1) | [Product page](https://macaroonnetwork.com/listings/companies-house-live-search-v1) | Candidate link is merged, but not live because the production build is blocked. |
+| UK Logistics Operator Risk Check | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-uk-logistics-operator-risk-check-v1) | [Product page](https://macaroonnetwork.com/listings/uk-logistics-operator-risk-check-v1) | Live in public HTML as one followed anchor; page returns HTTP 200. |
+| Sanctions & PEP Screening | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-sanctions-pep-screening-v1) | [Product page](https://macaroonnetwork.com/listings/sanctions-pep-screening-v1) | Live in public HTML as one followed anchor; page returns HTTP 200. |
+| Live UK Company Search | [Open existing listing](https://serverdex.io/server/com-macaroonnetwork-companies-house-live-search-v1) | [Product page](https://macaroonnetwork.com/listings/companies-house-live-search-v1) | Live in public HTML as one followed anchor; page returns HTTP 200. |
 
 The detail page itself is the claim entry URL; a separate public claim URL is
 not exposed before signing in. A founder must sign into the existing Serverdex
@@ -172,3 +172,36 @@ the expected page title, and the exact Serverdex href
 All five candidate backlinks are now verified in local runtime HTML. The live
 production pre-deployment baseline remains unchanged: only the Bible Evidence
 backlink is present there until deployment.
+
+### Public production deployment — 2026-12-25 15:11 UTC
+
+The actual Caddy public upstream was identified as `localhost:3001`, served by
+`/opt/staging/macaroonnetwork-staging` at baseline `4657db190173d1af2f63ebf45e0aa0e4e97f7cb8`.
+The accepted website-only changes were independently reviewed and ported to
+that exact upstream as commit
+`1e9bb7a6a36b64b8126fc86020b9750a2194cca3` (parent `4657db19`) on branch
+`codex/serverdex-public-upstream-4657-20261225`. The live Next process is PID
+`2013845` on port 3001, BUILD_ID `_Ego9HFKt5b-Bo6kvEfHJ`. Caddy remains active
+on the existing route to `localhost:3001`; its Caddyfile hash remains
+`bf4e52bb98ade31ef9bb6fe9578efb844d748af2f7ca678c577aa9733a714eb1` and
+`caddy validate` passed. No Caddy change was made.
+
+Public verification returned HTTP 200 and exactly one rendered `<a>` for each
+existing Serverdex listing on the homepage, Bible page, UK Logistics, Sanctions
+& PEP, and Live UK Company Search. `/shopify` returns 308 to `/agent-readiness`,
+which returns 200. The Bible `/services` commercial CTA is present. `/services`,
+`/developers`, `/agent-readiness`, `/agent-readiness/methodology`, `/crypto`,
+`/listings`, `robots.txt`, `sitemap.xml`, and `shopify.macaroonnetwork.com/healthz`
+all returned 200. The public services API returned 200. A no-payment x402
+request still returns 402 with `PAYMENT-REQUIRED`.
+
+The separate `/opt/macaroonnetwork` directory service has been restored to its
+pre-release source and build, PID `2013616`, BUILD_ID
+`IudlVr9iNdmu74Ntj6T9h`; unrelated registry edits remain untouched. The
+original Caddy-upstream checkout at `4657db19` remains intact with its dirty
+Bible backlink, package-lock, and staging log preserved. The verified rollback
+archive, build logs, public verification log, state files, and SHA-256 manifest
+are at
+`/opt/macaroonnetwork/.deployment-backups/serverdex-public-upstream-20261225T1450Z`.
+Window 3 was informed that P7 must preserve/adopt production website commit
+`1e9bb7a6` before its later rollout.
